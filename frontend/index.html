@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Autocorrect with Levenshtein Distance</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1> Autocorrect System</h1>
+            <p class="subtitle">Real-time word correction using Levenshtein Distance Algorithm</p>
+        </header>
+
+        <main>
+            <section class="input-section">
+                <div class="input-wrapper">
+                    <input 
+                        type="text" 
+                        id="wordInput" 
+                        placeholder="Type a word (e.g., 'helo', 'progrmming')" 
+                        autocomplete="off"
+                    >
+                    <button id="clearBtn" class="clear-btn" title="Clear">✕</button>
+                </div>
+                
+                <div class="controls">
+                    <label>
+                        Max Distance: 
+                        <input type="number" id="maxDistance" value="2" min="1" max="5">
+                    </label>
+                    <label>
+                        Top Results: 
+                        <input type="number" id="topK" value="5" min="1" max="10">
+                    </label>
+                </div>
+            </section>
+
+            <section class="results-section">
+                <div id="loading" class="loading hidden">Analyzing...</div>
+                
+                <div id="resultsContainer" class="hidden">
+                    <h2>Suggestions</h2>
+                    <div id="suggestions"></div>
+                </div>
+
+                <div id="noResults" class="no-results hidden">
+                    <p>No suggestions found within the edit distance threshold.</p>
+                </div>
+            </section>
+
+            <section class="matrix-section hidden" id="matrixSection">
+                <h2>Algorithm Visualization</h2>
+                <p class="matrix-description">
+                    Levenshtein Distance Matrix between "<span id="word1Display"></span>" and "<span id="word2Display"></span>"
+                </p>
+                <div id="matrixContainer"></div>
+                <div class="matrix-legend">
+                    <div><strong>Cell Value:</strong> Minimum edits needed to transform substring</div>
+                    <div><strong>Operations:</strong> Insertion, Deletion, Substitution</div>
+                </div>
+            </section>
+
+            <section class="info-section">
+                <h2>About the Algorithm</h2>
+                <div class="info-grid">
+                    <div class="info-card">
+                        <h3>📊 Dynamic Programming</h3>
+                        <p>Builds a matrix to avoid recalculating subproblems, achieving O(m×n) time complexity.</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>✏️ Edit Operations</h3>
+                        <p>Measures distance using three operations: insertion, deletion, and substitution of characters.</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>⚡ Real-Time Processing</h3>
+                        <p>Optimized for fast suggestions even with large dictionaries.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Built with FastAPI, HTML, CSS, and JavaScript | Levenshtein Distance Algorithm</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
